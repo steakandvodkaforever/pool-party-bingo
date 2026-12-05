@@ -423,6 +423,7 @@ function newGame(){G={gid:Math.random().toString(36).slice(2,10),t0:Date.now(),t
 let gotState=false,joinWait=null;
 function onState(v){
   const g=cleanG(v);if(!g||g.ts<(G.ts||0))return;
+  if(Date.now()-g.ts>11*60000){if(!gotState){$('vLoad').textContent='Waiting for the host to open the game…';}return}
   const first=!gotState;gotState=true;
   if(g.gid!==G.gid&&G.gid){me.num=null;me.name='';claimedKey='';}
   G=g;syncPlayers();
@@ -598,7 +599,7 @@ function start(){
     G.winners.forEach(w=>seen.add(w.round+':'+w.num));syncPlayers();
     show('host');
     sub(TI,Math.floor((G.t0||Date.now())/1000)-5,onIn,()=>pushG(true));
-    setInterval(()=>{if(Date.now()-lastPush>8*60000)pushG(true)},60000);
+    setInterval(()=>{if(Date.now()-lastPush>5*60000)pushG(true)},30000);
   }else{
     me.host=false;
     sub(TG,'latest',v=>onState(v));
