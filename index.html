@@ -238,6 +238,15 @@ button{cursor:pointer}
     <button class="btn" data-act="closeParty" style="margin-top:8px">Keep playing</button>
   </div>
 </div>
+<div class="party" id="resume" hidden role="dialog" aria-modal="true" aria-labelledby="resumeH">
+  <div class="box">
+    <img class="lg" alt="" style="width:90px">
+    <h2 id="resumeH" style="font-size:34px;color:var(--ink)">Welcome back</h2>
+    <p id="resumeInfo" style="font-size:17px;font-weight:700;color:#3c5a80"></p>
+    <button class="go" data-act="freshGame" style="margin-top:6px">Start a new game</button>
+    <button class="btn ghost" data-act="keepGame" style="color:var(--ink);border-color:#cfe3f2">Continue the last game</button>
+  </div>
+</div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -426,12 +435,14 @@ function onState(v){
   const g=cleanG(v);if(!g||g.ts<(G.ts||0))return;
   if(Date.now()-g.ts>11*60000){if(!gotState){$('vLoad').textContent='Waiting for the host to open the game…';}return}
   const first=!gotState;gotState=true;
-  if(g.gid!==G.gid&&G.gid){me.num=null;me.name='';claimedKey='';}
+  const newGameNow=g.gid!==G.gid&&!!G.gid;
+  if(newGameNow){me.num=null;me.name='';me.typed=false;claimedKey='';resetJoin()}
   G=g;syncPlayers();
   if(first)G.winners.forEach(w=>seen.add(w.round+':'+w.num));
   const mine=players.find(p=>p.uid===pid);
   if(mine){if(mine.name&&!me.name)me.name=mine.name;if(!me.num||me.num!==mine.num){me.num=mine.num;if(joinWait){joinWait(mine.num);joinWait=null}}}
   else if(me.num&&!me.typed){me.num=null;me.name='';$('myNameIn').value='';if(view==='card')show('join')}
+  if(newGameNow&&view!=='board'&&!me.host&&view!=='join')show('join');
   if(view==='load'||view==='wait')show(wantBoard?'board':(me.num&&me.name?'card':'join'));
   if(view==='join'&&me.num&&!picking&&$('nameStep').hidden)reveal(document.querySelectorAll('.back')[1],me.num);
   onGame();
@@ -544,6 +555,10 @@ function arm(btn,text,fn){
 
 /* ---------- actions ---------- */
 let picking=false;
+function resetJoin(){
+  document.querySelectorAll('.back').forEach((x,i)=>{x.disabled=false;x.className='back';x.setAttribute('aria-label','Pick card '+(i+1));x.innerHTML=`<img class="lg" src="${LOGO}" alt=""><span>Tap to pick</span>`});
+  $('nameStep').hidden=true;$('joinMsg').hidden=true;$('myNameIn').value='';
+}
 function reveal(b,n){
   const backs=[...document.querySelectorAll('.back')];backs.forEach(x=>{x.disabled=true;x.classList.toggle('fade',x!==b)});
   b.classList.add('picked');b.innerHTML=`<span>Your card</span><b>#${n}</b>`;b.setAttribute('aria-label','Your card, number '+n);
@@ -584,6 +599,8 @@ document.addEventListener('click',async e=>{
   else if(a==='newRound'){arm(b,'Start next round',()=>{G.round+=1;G.called=[];G.dismissed=[];shown=undefined;saveG();toast('Round '+G.round+' is on. Cards start fresh.')})}
   else if(a==='resetCards'){arm(b,'New game',()=>{newGame();saveG();toast('New game started. The next player gets card #1.')})}
   else if(a==='closeParty'){$('party').hidden=true}
+  else if(a==='freshGame'){$('resume').hidden=true;newGame();saveG();toast('New game started. The next player gets card #1.')}
+  else if(a==='keepGame'){$('resume').hidden=true}
 });
 addEventListener('hashchange',()=>{if(location.hash==='#leaderboard'&&view!=='board'&&view!=='load')show('board')});
 $('voice').checked=LS.get('ppb.voice',true);$('voice').addEventListener('change',e=>LS.set('ppb.voice',e.target.checked));
@@ -596,7 +613,7 @@ function start(){
   if(MODE==='host'&&!wantBoard){
     me.host=true;
     const saved=cleanG(LS.get('ppb.host',null));
-    if(saved&&saved.gid){G=saved}else newGame();
+    if(saved&&saved.gid){G=saved;if(G.called.length||G.roster.length){$('resumeInfo').textContent=`Your last game has ${G.called.length} ball${G.called.length===1?'':'s'} called and ${G.roster.length} player${G.roster.length===1?'':'s'}.`;$('resume').hidden=false}}else newGame();
     G.winners.forEach(w=>seen.add(w.round+':'+w.num));syncPlayers();
     show('host');
     sub(TI,Math.floor((G.t0||Date.now())/1000)-5,onIn,()=>pushG(true));
