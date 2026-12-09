@@ -48,6 +48,20 @@ body{padding:0 34px 50px!important}@media(max-width:599px){body{padding:0 20px 3
 .back .bg i.c img{width:100%!important;height:100%!important;max-width:100%;object-fit:contain;display:block;position:relative;z-index:2;border-radius:50%;background:#fff}
 .back > span:last-child{font-size:clamp(11px,2.4vw,16px)!important}
 .back .pk{position:absolute;left:8%;right:8%;top:30%;bottom:22%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.94);border-radius:14px;box-shadow:0 2px 10px rgba(20,33,61,.18);z-index:5}
+</style><style id="mobile-tidy">
+.brand{min-width:0}.brand>div{min-width:0}
+.brand img{flex:none;width:48px;height:48px;object-fit:contain}
+.brand b{font-size:clamp(15px,4.6vw,20px);line-height:1.15}
+.strip{flex-direction:column;text-align:center;gap:6px;padding:14px 16px}
+.strip .meta{align-items:center}
+.strip .meta b{white-space:nowrap;font-size:20px}
+.play{gap:14px}
+.cfoot{justify-content:center}
+.cfoot:has(#bingoBadge[style*="none"]){margin-top:2px}
+.cnum{display:flex;align-items:baseline;gap:8px;text-align:center}
+.cnum small{display:inline;font-size:16px;color:var(--mist)}
+.cnum b{font-size:26px}
+@media(max-width:599px){.top{gap:10px}}
 </style></head>
 <body>
 <div class="tw-sky" id="twSky" aria-hidden="true"></div><div class="tw-glow" aria-hidden="true"></div><div class="tw-lights" id="twLights" aria-hidden="true"></div>
@@ -122,7 +136,6 @@ strand();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout
 <main id="vJoin" class="join" hidden>
   <div>
     <h1>PICK A BINGO CARD</h1>
-    <p class="lede">It's yours for the whole party.</p>
   </div>
   <div class="backs" id="backs">
     <button class="back" type="button" data-act="pick" aria-label="Pick card 1"><span class="bh" aria-hidden="true"><i style="background:#D62839">B</i><i style="background:#1F8A4C">I</i><i style="background:#35C0EC">N</i><i style="background:#E9A800">G</i><i style="background:#14213D">O</i></span><span class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c"><img class="lg" src="" alt=""></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Tap to pick</span></button>
@@ -183,10 +196,10 @@ strand();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout
     <div class="g5" id="grid"></div>
   </div>
   <div class="cfoot">
-    <div class="bingo ready" id="bingoBadge" style="visibility:hidden;display:inline-flex;align-items:center">BINGO!</div>
+    <div class="bingo ready" id="bingoBadge" style="display:none;align-items:center">BINGO!</div>
     <div class="cnum"><small id="myName">Card</small><b id="myNum">#</b></div>
   </div>
-  <div><p class="sub">Called so far, newest first</p><div class="chips" id="pChips"></div></div>
+  <div><p class="sub">Called so far</p><div class="chips" id="pChips"></div></div>
 </main>
 
 <style>
@@ -405,10 +418,10 @@ function renderCard(){
   R5.forEach(r=>R5.forEach(c=>{const n=cols[c][r],k=r+'-'+c,on=!!marks[k],w=res.cells.has(k);
     h+=`<button class="cell${n===0?' lg':''}${on?' on':''}${w?' win':''}${on&&k===justMarked?' new':''}" data-act="mark" data-k="${k}" data-n="${n}" aria-pressed="${on}" aria-label="${label(n)}${on?', marked':''}">${n===0?`<img src="${LOGO}" alt="">`:n}<i aria-hidden="true"></i></button>`}));
   $('grid').innerHTML=h;justMarked='';
-  const bb=$('bingoBadge');bb.style.visibility=res.win?'visible':'hidden';bb.classList.toggle('lg',res.logo);bb.innerHTML=res.logo?`<img src="${LOGO}" alt="">BINGO + LOGO!`:'BINGO!';
+  const bb=$('bingoBadge');bb.style.display=res.win?'inline-flex':'none';bb.classList.toggle('lg',res.logo);bb.innerHTML=res.logo?`<img src="${LOGO}" alt="">BINGO + LOGO!`:'BINGO!';
   $('pBall').innerHTML=ballHTML(last==null?null:last,'sm');
-  $('pLast').textContent=last==null?'Waiting for the first ball':'Last called: '+label(last);
-  $('pInfo').textContent=`Round ${G.round} · Any line wins · ${G.called.length} of 76 called`;
+  $('pLast').textContent=last==null?'Waiting for the first ball':'Last called: '+(last===0?'Logo ball':COLS[colOf(last)]+' '+last);
+  $('pInfo').textContent=`Round ${G.round} · ${G.called.length} of 76 called`;
   $('pChips').innerHTML=G.called.length?G.called.slice().reverse().map(n=>`<span class="chip${n===0?' logo':''}">${n===0?'Logo':COLS[colOf(n)]+n}</span>`).join(''):'<p class="muted">No balls yet.</p>';
 }
 
