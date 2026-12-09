@@ -416,7 +416,7 @@ let shown=undefined;
 function renderHost(){
   const last=G.called[G.called.length-1];
   if(!spinning&&shown!==last){shown=last;$('bigBall').innerHTML=ballHTML(last==null?null:last);$('bigLabel').textContent=last==null?'Ready to roll':label(last)}
-  $('countLbl').textContent=`${G.called.length} of 76 balls called`;
+  $('countLbl').textContent=`${G.called.filter(n=>n!==0).length} of 75 numbers + lucky ball${G.called.includes(0)?' (called!)':''}`;
   $('spinBtn').disabled=spinning||G.called.length>=76;
   $('roundLbl').textContent='Round '+G.round;
   const set=new Set(G.called);let b='';
@@ -567,7 +567,7 @@ function tone(f,d,when){try{audio();const o=ac.createOscillator(),g=ac.createGai
 function spin(){
   if(spinning)return;
   const rem=ALL.filter(n=>!G.called.includes(n));
-  if(!rem.length){toast('All 76 balls are out.');return}
+  if(!rem.length){toast('All the balls are out.');return}
   spinning=true;$('spinBtn').disabled=true;$('cage').classList.add('go');$('bigLabel').textContent='Rolling…';
   $('bigBall').innerHTML=ballHTML(null);
   if(!reduced)for(let i=0;i<10;i++)tone(300+rand(200),.05,i*.13);
