@@ -22,8 +22,49 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style id="twinkle-css">
+html{background:radial-gradient(ellipse 120% 70% at 50% -10%,#1d3f6e 0%,#0E2340 55%,#081a30 100%) fixed;background-color:#0E2340}
+body{background:transparent!important;position:relative}
+.tw-sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.tw-sky i{position:absolute;display:block;transform:translate(-50%,-50%);animation:twk 3.4s ease-in-out infinite;filter:drop-shadow(0 0 3px rgba(255,230,160,.7))}
+.tw-sky i svg{display:block;width:100%;height:100%}
+.tw-sky i.d{width:2px;height:2px;border-radius:50%;background:#fff3cf;filter:none}
+@keyframes twk{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.55) rotate(0)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(12deg)}}
+.tw-glow{position:fixed;left:0;right:0;bottom:0;height:28vh;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(234,247,252,.10),transparent)}
+.tw-lights{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+.tw-lights svg{display:block}
+body{padding:0 34px 50px!important}@media(max-width:599px){body{padding:0 20px 34px!important}.top{padding-top:44px!important}}
+.tw-bulb{animation:bulb 2.4s ease-in-out infinite}
+@keyframes bulb{0%,100%{opacity:1}50%{opacity:.55}}
+.top{padding-top:60px!important}
+</style></head>
 <body>
+<div class="tw-sky" id="twSky" aria-hidden="true"></div><div class="tw-glow" aria-hidden="true"></div><div class="tw-lights" id="twLights" aria-hidden="true"></div>
+<script>
+(function(){
+var C=['#D62839','#1F8A4C','#E9A800','#35C0EC','#ff7ab6'];
+var sky=document.getElementById('twSky'),h='',SC=['#fff6d8','#ffe39a','#ffffff','#fff0c2'];
+for(var k=0;k<46;k++){var big=Math.random()<.3,z=big?14+Math.random()*12:6+Math.random()*6,c=SC[k%SC.length];
+ h+='<i style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*100).toFixed(2)+'%;width:'+z.toFixed(1)+'px;height:'+z.toFixed(1)+'px;animation-delay:-'+(Math.random()*4).toFixed(2)+'s;animation-duration:'+(2.6+Math.random()*3).toFixed(2)+'s"><svg viewBox="-10 -10 20 20"><path d="M0-10Q.9-.9 10 0Q.9 .9 0 10Q-.9 .9-10 0Q-.9-.9 0-10Z" fill="'+c+'"/>'+(big?'<path d="M0-5Q.6-.6 5 0Q.6 .6 0 5Q-.6 .6-5 0Q-.6-.6 0-5Z" fill="'+c+'" transform="rotate(45)" opacity=".7"/>':'')+'</svg></i>'}
+for(var k=0;k<30;k++){h+='<i class="d" style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*100).toFixed(2)+'%;animation-delay:-'+(Math.random()*4).toFixed(2)+'s"></i>'}
+sky.innerHTML=h;
+function strand(){
+ var W=document.documentElement.clientWidth,H=window.innerHeight,sm=W<600,k=sm?.62:1,seg=sm?52:74,sag=sm?16:22,o=4,
+ g='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path d="',b='',idx=0;
+ function edge(x0,y0,x1,y1,nx,ny,rot){
+  var L=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.round(L/seg)),dx=(x1-x0)/n,dy=(y1-y0)/n;
+  g+=' M '+x0+' '+y0;
+  for(var i=0;i<n;i++){var ax=x0+dx*i,ay=y0+dy*i,mx=ax+dx/2,my=ay+dy/2;
+   g+=' Q '+(mx+nx*sag)+' '+(my+ny*sag)+' '+(ax+dx)+' '+(ay+dy);
+   var px=mx+nx*sag*.5,py=my+ny*sag*.5,c=C[idx%C.length],d=(-(idx*0.37)%2.4).toFixed(2),w=(idx%2?-12:12);idx++;
+   b+='<g class="tw-bulb" style="animation-delay:'+d+'s"><g transform="translate('+px+' '+py+') rotate('+(rot+w)+') scale('+k+')"><circle cx="0" cy="14" r="20" fill="'+c+'" opacity=".38"/><rect x="-3.5" y="-3" width="7" height="6" rx="1.5" fill="#2c3b4f"/><ellipse cx="0" cy="11" rx="8" ry="12" fill="'+c+'"/><ellipse cx="-2" cy="7" rx="2" ry="3.5" fill="#fff" opacity=".55"/></g></g>'}
+ }
+ edge(o,o,W-o,o,0,1,0);edge(W-o,o,W-o,H-o,-1,0,90);edge(W-o,H-o,o,H-o,0,-1,180);edge(o,H-o,o,o,1,0,-90);
+ document.getElementById('twLights').innerHTML=g+'" fill="none" stroke="#0b1626" stroke-width="2.2"/>'+b+'</svg>';
+}
+strand();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(strand,150)});
+})();
+</script>
 
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(4vw,16px);flex-wrap:wrap}
