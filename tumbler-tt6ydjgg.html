@@ -718,7 +718,7 @@ function spin(){
   if(spinning)return;
   const rem=ALL.filter(n=>!G.called.includes(n));
   if(!rem.length){toast('All the balls are out.');return}
-  spinning=true;$('spinBtn').disabled=true;$('cage').classList.add('go');$('bigLabel').textContent='Rolling…';
+  spinning=true;$('spinBtn').disabled=true;$('cage').classList.add('go');$('bigLabel').textContent='Spinning…';
   $('bigBall').innerHTML=ballHTML(null);
   tumbleStart();duck(5);
   const pick=rem[rand(rem.length)];
