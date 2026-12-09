@@ -37,6 +37,16 @@ body{padding:0 34px 50px!important}@media(max-width:599px){body{padding:0 20px 3
 .tw-bulb{animation:bulb 2.4s ease-in-out infinite}
 @keyframes bulb{0%,100%{opacity:1}50%{opacity:.55}}
 .top{padding-top:60px!important}
+</style><style id="bingo-backs">
+.back{aspect-ratio:4/5!important;justify-content:flex-start!important;gap:7px!important;padding:clamp(6px,1.4vw,12px)!important;border-radius:20px!important}
+.bh,.bg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(2px,.6vw,5px);width:100%}
+.bh i{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff;font-size:clamp(10px,2.6vw,20px);line-height:1}
+.bg{flex:1;min-height:0;grid-template-rows:repeat(5,minmax(0,1fr))}
+.bg i{border-radius:clamp(3px,.8vw,7px);background:#e6f1f9}
+.bg i.c{background:none;display:grid;place-items:center}
+.back .bg img{width:118%!important;max-width:none}
+.back > span:last-child{font-size:clamp(11px,2.4vw,16px)!important}
+.back .pk{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 </style></head>
 <body>
 <div class="tw-sky" id="twSky" aria-hidden="true"></div><div class="tw-glow" aria-hidden="true"></div><div class="tw-lights" id="twLights" aria-hidden="true"></div>
@@ -110,13 +120,13 @@ strand();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout
 </style>
 <main id="vJoin" class="join" hidden>
   <div>
-    <h1>Pick a card</h1>
+    <h1>PICK A BINGO CARD</h1>
     <p class="lede">It's yours for the whole party.</p>
   </div>
   <div class="backs" id="backs">
-    <button class="back" type="button" data-act="pick" aria-label="Pick card 1"><img class="lg" alt=""><span>Tap to pick</span></button>
-    <button class="back" type="button" data-act="pick" aria-label="Pick card 2"><img class="lg" alt=""><span>Tap to pick</span></button>
-    <button class="back" type="button" data-act="pick" aria-label="Pick card 3"><img class="lg" alt=""><span>Tap to pick</span></button>
+    <button class="back" type="button" data-act="pick" aria-label="Pick card 1"><span class="bh" aria-hidden="true"><i style="background:#D62839">B</i><i style="background:#1F8A4C">I</i><i style="background:#35C0EC">N</i><i style="background:#E9A800">G</i><i style="background:#14213D">O</i></span><span class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c"><img class="lg" src="" alt=""></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Tap to pick</span></button>
+    <button class="back" type="button" data-act="pick" aria-label="Pick card 2"><span class="bh" aria-hidden="true"><i style="background:#D62839">B</i><i style="background:#1F8A4C">I</i><i style="background:#35C0EC">N</i><i style="background:#E9A800">G</i><i style="background:#14213D">O</i></span><span class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c"><img class="lg" src="" alt=""></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Tap to pick</span></button>
+    <button class="back" type="button" data-act="pick" aria-label="Pick card 3"><span class="bh" aria-hidden="true"><i style="background:#D62839">B</i><i style="background:#1F8A4C">I</i><i style="background:#35C0EC">N</i><i style="background:#E9A800">G</i><i style="background:#14213D">O</i></span><span class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c"><img class="lg" src="" alt=""></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Tap to pick</span></button>
   </div>
   <div class="have" id="nameStep" hidden>
     <label for="myNameIn" id="nameLbl">Put your name on your card</label>
@@ -656,12 +666,12 @@ function arm(btn,text,fn){
 /* ---------- actions ---------- */
 let picking=false;
 function resetJoin(){
-  document.querySelectorAll('.back').forEach((x,i)=>{x.disabled=false;x.className='back';x.setAttribute('aria-label','Pick card '+(i+1));x.innerHTML=`<img class="lg" src="${LOGO}" alt=""><span>Tap to pick</span>`});
+  document.querySelectorAll('.back').forEach((x,i)=>{x.disabled=false;x.className='back';x.setAttribute('aria-label','Pick card '+(i+1));x.innerHTML=`<span class="bh" aria-hidden="true"><i style="background:#D62839">B</i><i style="background:#1F8A4C">I</i><i style="background:#35C0EC">N</i><i style="background:#E9A800">G</i><i style="background:#14213D">O</i></span><span class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c"><img class="lg" src="${LOGO}" alt=""></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Tap to pick</span>`});
   $('nameStep').hidden=true;$('joinMsg').hidden=true;$('myNameIn').value='';
 }
 function reveal(b,n){
   const backs=[...document.querySelectorAll('.back')];backs.forEach(x=>{x.disabled=true;x.classList.toggle('fade',x!==b)});
-  b.classList.add('picked');b.innerHTML=`<span>Your card</span><b>#${n}</b>`;b.setAttribute('aria-label','Your card, number '+n);
+  b.classList.add('picked');b.innerHTML=`<span class="bh" aria-hidden="true"><i style="background:#D62839">B</i><i style="background:#1F8A4C">I</i><i style="background:#35C0EC">N</i><i style="background:#E9A800">G</i><i style="background:#14213D">O</i></span><span class="pk"><span>Your card</span><b>#${n}</b></span>`;b.setAttribute('aria-label','Your card, number '+n);
   $('playBtn').textContent='Play card #'+n;$('nameLbl').textContent='Put your name on card #'+n;
   if(!$('myNameIn').value)$('myNameIn').value=me.name||names[me.uid]||'';$('nameStep').hidden=false;$('myNameIn').focus();
 }
