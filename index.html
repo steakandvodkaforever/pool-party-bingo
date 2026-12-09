@@ -48,20 +48,6 @@ body{padding:0 34px 50px!important}@media(max-width:599px){body{padding:0 20px 3
 .back .bg i.c img{width:100%!important;height:100%!important;max-width:100%;object-fit:contain;display:block;position:relative;z-index:2;border-radius:50%;background:#fff}
 .back > span:last-child{font-size:clamp(11px,2.4vw,16px)!important}
 .back .pk{position:absolute;left:8%;right:8%;top:30%;bottom:22%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.94);border-radius:14px;box-shadow:0 2px 10px rgba(20,33,61,.18);z-index:5}
-</style><style id="mobile-tidy">
-.brand{min-width:0}.brand>div{min-width:0}
-.brand img{flex:none;width:48px;height:48px;object-fit:contain}
-.brand b{font-size:clamp(15px,4.6vw,20px);line-height:1.15}
-.strip{flex-direction:column;text-align:center;gap:6px;padding:14px 16px}
-.strip .meta{align-items:center}
-.strip .meta b{white-space:nowrap;font-size:20px}
-.play{gap:14px}
-.cfoot{justify-content:center}
-.cfoot:has(#bingoBadge[style*="none"]){margin-top:2px}
-.cnum{display:flex;align-items:baseline;gap:8px;text-align:center}
-.cnum small{display:inline;font-size:16px;color:var(--mist)}
-.cnum b{font-size:26px}
-@media(max-width:599px){.top{gap:10px}}
 </style></head>
 <body>
 <div class="tw-sky" id="twSky" aria-hidden="true"></div><div class="tw-glow" aria-hidden="true"></div><div class="tw-lights" id="twLights" aria-hidden="true"></div>
@@ -692,5 +678,20 @@ function start(){
 start();
 }
 </script>
+<style id="mobile-tidy">
+.brand{min-width:0}.brand>div{min-width:0}
+.brand img{flex:none;width:48px;height:48px;object-fit:contain}
+.brand b{font-size:clamp(15px,4.6vw,20px);line-height:1.15}
+.strip{flex-direction:column;text-align:center;gap:6px;padding:14px 16px}
+.strip .meta{align-items:center}
+.strip .meta b{white-space:nowrap;font-size:20px}
+.play{gap:14px}
+.cfoot{justify-content:center}
+.cfoot:has(#bingoBadge[style*="none"]){margin-top:2px}
+.cnum{display:flex;align-items:baseline;gap:8px;text-align:center}
+.cnum small{display:inline;font-size:16px;color:var(--mist)}
+.cnum b{font-size:26px}
+@media(max-width:599px){.top{gap:10px;justify-content:center;text-align:center}.brand{flex-direction:column;gap:8px}.sub,.muted,.hint{text-align:center}.chips{justify-content:center}.play{text-align:center}}
+</style>
 </body>
 </html>
